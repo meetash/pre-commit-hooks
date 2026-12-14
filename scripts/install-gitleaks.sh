@@ -88,12 +88,12 @@ ARCHIVE="$TMP/$ASSET"
 CHECKSUMS_FILE="$TMP/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
 
 echo "Installing gitleaks ${GITLEAKS_VERSION} (${ARCH_SUFFIX}) to ${INSTALL_DIR}/ ..."
-if ! curl -sSfL -o "$ARCHIVE" "$URL"; then
+if ! curl --proto '=https' -sSfL -o "$ARCHIVE" "$URL"; then
   echo "Error: could not download gitleaks ${GITLEAKS_VERSION}." >&2
   exit 1
 fi
 
-if ! curl -sSfL -o "$CHECKSUMS_FILE" "$CHECKSUMS_URL"; then
+if ! curl --proto '=https' -sSfL -o "$CHECKSUMS_FILE" "$CHECKSUMS_URL"; then
   echo "Error: could not download gitleaks checksums; refusing to install without verification." >&2
   exit 1
 fi
